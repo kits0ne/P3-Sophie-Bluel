@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<title>Sophie Bluel - Architecte d'intérieur</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans&display=swap" rel="stylesheet">
+	<meta name="description" content="">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+        integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<link rel="stylesheet" href="./assets/style.css">
+	<script type="module" src="works.js" defer></script>
+	<script type="module" src="modal.js" defer></script>
+</head>
+<body>
+<div class="mode-edition-banner hidden">
+	<i class="fa-regular fa-pen-to-square"></i>
+	<p>Mode édition</p>
+</div>
+<header>
+	<h1><a href="index.html">Sophie Bluel</a> <span>Architecte d'intérieur</span></h1>
+	<nav>
+		<ul>
+			<li>projets</li>
+			<li>contact</li>
+			<li><a href="login.html" class="nav-login">login</a></li>
+			<li><img src="./assets/icons/instagram.png" alt="Instagram"></li>
+		</ul>
+	</nav>
+</header>
+<main>
+	<section id="introduction">
+		<figure>
+			<img src="./assets/images/sophie-bluel.png" alt="">
+		</figure>
+		<article>
+			<h2>Designer d'espace</h2>
+			<p>Je raconte votre histoire, je valorise vos idées. Je vous accompagne de la conception à la livraison finale du chantier.</p>
+			<p>Chaque projet sera étudié en commun, de façon à mettre en valeur les volumes, les matières et les couleurs dans le respect de l’esprit des lieux et le choix adapté des matériaux. Le suivi du chantier sera assuré dans le souci du détail, le respect du planning et du budget.</p>
+			<p>En cas de besoin, une équipe pluridisciplinaire peut-être constituée : architecte DPLG, décorateur(trice)</p>
+		</article>
+	</section>
+	<section id="portfolio">
+		<div class ="portfolio-title">
+			<h2>Mes Projets</h2>
+			<button href="" class="mode-edition hidden js-open-modal" style="display: none;">
+				<i class="fa-regular fa-pen-to-square"></i>
+				<p>Modifier</p>
+			</button>
+		</div>
+		<div class="filtres">
+		</div>
+		<div class="gallery gallery-section"></div>
+	</section>
+	<section id="contact">
+		<h2>Contact</h2>
+		<p>Vous avez un projet ? Discutons-en !</p>
+		<form action="#" method="post">
+			<label for="name">Nom</label>
+			<input type="text" name="name" id="name">
+			<label for="email">Email</label>
+			<input type="email" name="email" id="email">
+			<label for="message">Message</label>
+			<textarea name="message" id="message" cols="30" rows="10"></textarea>
+			<input type="submit" value="Envoyer">
+		</form>
+	</section>
+</main>
+
+<footer>
+	<nav>
+		<ul>
+			<li>Mentions Légales</li>
+		</ul>
+	</nav>
+</footer>
+<aside id="modal" class="modal" style="display: none;">
+    <div class="modal-wrapper">
+        <button class="js-close-modal">x</button>
+		<button class="js-back-to-gallery" style="display: none;">
+			<i class="fa-solid fa-arrow-left"></i>
+		</button>
+		<div class="modal-content">
+			<h3>Galerie photo</h3>
+			<div class="modal-gallery gallery-section">
+				<!-- Les images ajoutées dynamiquement viendront ici -->
+			</div>
+			<hr>
+		</div>
+		<button class="js-ajouter-work-button">Ajouter une photo</button>
+		<div class = "js-form-ajout-work-container" style="display: none;">	
+			<h3>Ajout photo</h3>
+			<form id="newWork" class="js-form-ajout-work">
+				<div class="image-upload-container">
+					<img id="img-preview" src="#" alt="Prévisualisation de l'image" style="display : none;">
+					<i class="fa-regular fa-image" id="js-icon-ajout-work"></i>
+					<input type="file" name="image" id="image" accept="image/*" style="display : none;">
+					<button id="js-ajout-image" type="button">+ Ajouter photo</button>
+					<p>jpg, png : 4mo max</p>
+				</div>
+				<label for="title">Titre</label>
+				<input type="text" name="title" id="title">
+				<label for="category">Catégorie</label>
+				<select name="category" id="category">
+				</select>
+				
+			</form>
+			<hr>
+			<p id="errorNewWork"></p>
+			<button type="submit" form="newWork" class="js-submit-work">Valider</button>
+		</div>
+	</div>
+</aside>
+</body>
+</html>
