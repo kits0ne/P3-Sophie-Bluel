@@ -1,5 +1,8 @@
 // **********************        SÉLECTEURS & ÉLÉMENTS DU DOM              **********************
 
+// Importer les fonctions d'authentification depuis le module centralisé
+import { setToken, logoutUser } from './auth.js';
+
 const formulaire = document.querySelector('form');
 
 // **********************        FONCTIONS DE RENDU (UI)                   **********************
@@ -37,8 +40,9 @@ async function login(connection) {
         // Traiter la réponse du serveur
         if (response.ok) {            
             const data = await response.json();
-            // Stocker le token pour plus tard, vider le formulaire et rediriger vers la page d'accueil
-            window.sessionStorage.setItem("token", data.token);
+            // Stocker le token via la fonction centralisée
+            setToken(data.token);
+            // Rediriger vers la page d'accueil
             window.location.href = "index.html";
         } else {            
             // Afficher le message demandé dans la consigne

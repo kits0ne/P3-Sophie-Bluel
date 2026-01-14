@@ -1,5 +1,8 @@
 // **********************        SÉLECTEURS & ÉLÉMENTS DU DOM              **********************
 
+// Importer les fonctions d'authentification depuis le module centralisé
+import { getToken, isUserLoggedIn, logoutUser } from './auth.js';
+
 let works = [];
 let boutonTous = document.querySelectorAll(".filtres button");
 const loginLink = document.querySelector(".nav-login");
@@ -129,20 +132,20 @@ boutonTous.forEach((btn, index) => {
 });
 
 
-const token = window.sessionStorage.getItem("token");
-// Si le token est présent, on est connecté
+const token = getToken();
+// Si le token est présent dans localStorage, on est connecté
+// localStorage persiste même après fermeture du navigateur
 if (token) {
     showAdminMode();
 }
 
 loginLink.addEventListener("click", function (event) {
     // Si on est en mode "logout" (présence du token)
-    if (window.sessionStorage.getItem("token")) {
+    if (isUserLoggedIn()) {
         event.preventDefault();
-        window.sessionStorage.removeItem("token");
+        // Utiliser la fonction centralisée pour déconnecter l'utilisateur
+        logoutUser();
         hideAdminMode();
-        document.getElementById('email').value = "";
-        document.getElementById('password').value = "";
     }
     // Si pas de token, le lien se comporte normalement (va vers login.html)
 });
