@@ -50,7 +50,7 @@ function refreshAllGalleries() {
 // **********************        ACTIONS API (DELETE & POST)               **********************
 
 async function supprimerWork(id) {
-    const token = sessionStorage.getItem("token");
+    const token = window.localStorage.getItem("token");
     try {
         const response = await fetch(`http://localhost:5678/api/works/${id}`, {
             method: "DELETE",
@@ -66,7 +66,7 @@ async function supprimerWork(id) {
 }
 
 async function ajouterWork(NewWork) {
-    const token = sessionStorage.getItem("token");
+    const token = window.localStorage.getItem("token");
     try {
         const response = await fetch(`http://localhost:5678/api/works`, {
             method: "POST",
